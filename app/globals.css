@@ -2928,6 +2928,306 @@ html:not(.dark) .sidebar-submenu-icon-left {
   cursor: default;
 }
 
+/* ── RAG Agent chat page (/ai-search) ──────────────────────────────────────── */
+.rag-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--c-bg);
+}
+
+.rag-scroll {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border-2) transparent;
+}
+
+.rag-thread {
+  max-width: 760px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 24px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Empty / greeting state */
+.rag-empty {
+  margin: auto 0;
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.rag-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-dark);
+  color: var(--c-white);
+  margin-bottom: 6px;
+}
+.rag-empty-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--c-text);
+}
+.rag-empty-sub {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--c-text-3);
+  max-width: 420px;
+}
+.rag-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.rag-suggestion-btn {
+  padding: 8px 14px;
+  border: 1.5px solid var(--c-accent);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--c-accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.rag-suggestion-btn:hover {
+  background: var(--c-accent);
+  color: #fff;
+}
+
+/* Message rows */
+.rag-msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.rag-msg-row--user {
+  flex-direction: row-reverse;
+}
+.rag-avatar {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-dark);
+  color: var(--c-white);
+  margin-top: 2px;
+}
+.rag-msg-col {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+  align-items: flex-start;
+}
+.rag-msg-row--user .rag-msg-col {
+  align-items: flex-end;
+}
+
+/* Bubbles */
+.rag-bubble {
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--c-text);
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: 4px 14px 14px 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.rag-bubble--user {
+  background: var(--c-dark);
+  color: var(--c-white);
+  border-color: transparent;
+  border-radius: 14px 4px 14px 14px;
+}
+
+/* Typing indicator (reuses chatbot-dot-bounce keyframes) */
+.rag-bubble--typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 13px 14px;
+}
+.rag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-text-3);
+  animation: chatbot-dot-bounce 1.2s infinite;
+}
+.rag-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.rag-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Source chips */
+.rag-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.rag-sources-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-text-4);
+}
+.rag-source-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(79, 195, 247, 0.1);
+  color: var(--c-accent);
+  border: 1px solid rgba(79, 195, 247, 0.25);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+a.rag-source-chip:hover {
+  background: rgba(79, 195, 247, 0.2);
+}
+
+/* Suggested-steps block — wraps the reused .chatbot-step-list */
+.rag-steps {
+  width: 100%;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Input bar — pinned to the bottom of the content area */
+.rag-input-bar {
+  flex-shrink: 0;
+  border-top: 1px solid var(--c-border);
+  background: var(--c-white);
+  padding: 14px 20px;
+}
+.rag-input-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+.rag-input {
+  flex: 1;
+  min-height: 44px;
+  max-height: 140px;
+  padding: 11px 14px;
+  border: 1px solid var(--c-border-2);
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: var(--font);
+  color: var(--c-text);
+  background: var(--c-bg);
+  outline: none;
+  resize: none;
+  overflow-y: auto;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.rag-input:focus {
+  border-color: var(--c-dark);
+  background: var(--c-white);
+}
+.rag-input::placeholder {
+  color: var(--c-text-4);
+}
+.rag-input:disabled {
+  opacity: 0.6;
+}
+.rag-send-btn {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--c-dark);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    opacity 0.15s;
+}
+.rag-send-btn:hover:not(:disabled) {
+  background: var(--c-text-2);
+}
+.rag-send-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Dark mode — tokens invert at html.dark; these combos need explicit colors */
+html.dark .rag-bubble--user {
+  background: #1e3a5f;
+  color: #f1f5f9;
+}
+html.dark .rag-avatar,
+html.dark .rag-empty-icon {
+  background: #1e3a5f;
+  color: #f1f5f9;
+}
+html.dark .rag-send-btn {
+  background: #4fc3f7;
+  color: #0f172a;
+}
+html.dark .rag-send-btn:hover:not(:disabled) {
+  background: #38bdf8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .rag-thread {
+    max-width: none;
+    padding: 16px 14px 24px;
+  }
+  .rag-input-bar {
+    padding: 10px 14px;
+  }
+  .rag-input-inner {
+    max-width: none;
+  }
+  .rag-msg-col {
+    max-width: 86%;
+  }
+}
+
 /* ===== WATCHLIST PAGE ===== */
 .wl-page {
   display: flex;
